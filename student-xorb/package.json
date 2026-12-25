@@ -1,0 +1,36 @@
+{
+  "name": "student-xorb",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@heroicons/react": "2.0.18",
+    "@supabase/supabase-js": "2.75.0",
+    "cookie": "0.7.2",
+    "framer-motion": "11.0.0",
+    "next": "16.4.6",
+    "next-seo": "6.5.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "autoprefixer": "10.4.17",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.26",
+    "tailwindcss": "3.4.1",
+    "typescript": "5.2.2"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "9.0.7"
+    }
+  }
+}

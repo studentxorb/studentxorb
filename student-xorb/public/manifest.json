@@ -1,0 +1,21 @@
+{
+  "name": "student-xorb",
+  "short_name": "StudentXOrb",
+  "description": "Educational magazine style web app",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0a2540",
+  "background_color": "#ffffff"
+}

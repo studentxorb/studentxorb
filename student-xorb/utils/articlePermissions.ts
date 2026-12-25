@@ -1,0 +1,42 @@
+export const ARTICLE_EDITOR_ROLES = [
+  'SUPER_ADMIN',
+  'ADMINISTRATOR',
+  'EDITOR_IN_CHIEF',
+  'EDITOR',
+] as const;
+
+export const ARTICLE_DELETE_ROLES = ['SUPER_ADMIN', 'ADMINISTRATOR'] as const;
+
+export const ARTICLE_AUTHORING_ROLES = [
+  ...ARTICLE_EDITOR_ROLES,
+  'AUTHOR',
+] as const;
+
+export const ARTICLE_REVIEW_ROLES = [
+  'SUPER_ADMIN',
+  'ADMINISTRATOR',
+  'EDITOR_IN_CHIEF',
+  'EDITOR',
+  'REVIEWER',
+] as const;
+
+export const ARTICLE_PUBLISH_ROLES = [
+  'SUPER_ADMIN',
+  'ADMINISTRATOR',
+  'EDITOR_IN_CHIEF',
+] as const;
+
+export const ARTICLE_VIEW_ROLES = [
+  ...ARTICLE_AUTHORING_ROLES,
+  'REVIEWER',
+] as const;
+
+export const ANALYTICS_ROLES = ['SUPER_ADMIN', 'ADMINISTRATOR', 'ANALYST'] as const;
+
+export const ADMIN_SESSION_ROLES = [
+  ...ARTICLE_EDITOR_ROLES,
+  'AUTHOR',
+  'MODERATOR',
+  'ANALYST',
+  'REVIEWER',
+] as const;

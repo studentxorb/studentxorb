@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "status": "published",
+    "title": "How AI Is Transforming Classrooms",
+    "category": "Technology",
+    "author": "Jane Doe",
+    "authorBio": "Educator and AI researcher at Tech University.",
+    "readTime": "5 min read",
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",
+    "excerpt": "Artificial intelligence is reshaping the way teachers interact with students.",
+    "content": "<p>Full article content about AI in education...</p>"
+  },
+  {
+    "id": "2",
+    "status": "published",
+    "title": "Hybrid Learning: Best Practices for 2024",
+    "category": "Strategy",
+    "author": "John Smith",
+    "authorBio": "Learning strategist and consultant.",
+    "readTime": "7 min read",
+    "imageUrl": "https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=800&q=80",
+    "excerpt": "Blending online and offline teaching yields better outcomes.",
+    "content": "<p>Full article content about hybrid learning...</p>"
+  },
+  {
+    "id": "3",
+    "status": "published",
+    "title": "Funding the Future: Public‑Private Partnerships",
+    "category": "Policy",
+    "author": "Alex Lee",
+    "authorBio": "Policy analyst focusing on education finance.",
+    "readTime": "6 min read",
+    "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+    "excerpt": "Collaboration between sectors can unlock new resources.",
+    "content": "<p>Full article content about funding partnerships...</p>"
+  }
+]

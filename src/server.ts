@@ -7,6 +7,10 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
+type PlannerEnvironment = {
+  ASSETS?: { fetch(request: Request): Promise<Response> };
+};
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -67,8 +71,19 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 }
 
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
+  async fetch(request: Request, env: PlannerEnvironment, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      const base = import.meta.env.BASE_URL;
+      if (base !== "/" && url.pathname === base.slice(0, -1)) {
+        url.pathname = base;
+        return Response.redirect(url, 308);
+      }
+      if (env?.ASSETS && url.pathname.startsWith(`${base}assets/`)) {
+        url.pathname = url.pathname.slice(base.length - 1);
+        return env.ASSETS.fetch(new Request(url, request));
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

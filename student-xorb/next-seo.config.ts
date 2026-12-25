@@ -1,14 +1,14 @@
 import { DefaultSeoProps } from 'next-seo';
-import { sitePath } from './utils/sitePath';
+import { siteUrl } from './utils/sitePath';
 
 const config: DefaultSeoProps = {
   titleTemplate: "%s | Student X'Orb",
-  defaultTitle: "Student X'Orb – Educational Insights",
+  defaultTitle: "Student X'Orb Journal",
   description: "Insightful articles, expert opinions, and the latest trends shaping education worldwide.",
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: `https://studentxorb.com${sitePath('')}`,
+    url: siteUrl('/'),
     site_name: "Student X'Orb",
     images: [
       {

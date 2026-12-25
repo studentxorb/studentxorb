@@ -1,5 +1,5 @@
 import Header from '../../components/Header';
-import { sitePath } from '../../utils/sitePath';
+import { sitePath, siteUrl } from '../../utils/sitePath';
 import Image from 'next/image';
 import AuthorCard from '../../components/AuthorCard';
 import ArticleCard from '../../components/ArticleCard';
@@ -33,6 +33,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
 export default function ArticlePage({ article }: Props) {
   const [related, setRelated] = useState<Article[]>([]);
+  const canonicalUrl = siteUrl(`/articles/${encodeURIComponent(article.slug || article.id)}/`);
 
   useEffect(() => {
     // Load all articles and filter out the current one for related display
@@ -44,9 +45,11 @@ export default function ArticlePage({ article }: Props) {
   return (
     <>
       <NextSeo
+        canonical={canonicalUrl}
         title={article.seoTitle || article.title}
         description={article.seoDescription || article.excerpt}
         openGraph={{
+          url: canonicalUrl,
           title: article.seoTitle || article.title,
           description: article.seoDescription || article.excerpt,
           images: (article.ogImage || article.imageUrl) ? [{ url: article.ogImage || article.imageUrl }] : undefined,

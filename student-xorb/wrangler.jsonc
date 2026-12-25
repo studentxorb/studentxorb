@@ -11,7 +11,6 @@
     "binding": "ASSETS"
   },
   "routes": [
-    { "pattern": "studentxorb.com/journal", "zone_name": "studentxorb.com" },
-    { "pattern": "studentxorb.com/journal/*", "zone_name": "studentxorb.com" }
+    { "pattern": "studentxorb.com/*", "zone_name": "studentxorb.com" }
   ]
 }

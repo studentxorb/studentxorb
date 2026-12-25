@@ -67,6 +67,7 @@ export default function HeaderPublic() {
                 {link.label}
               </Link>
             ))}
+            <a href="/college-planner/">College Planner</a>
           </nav>
           <span className="masthead-tagline">Curiosity for what comes next</span>
         </div>

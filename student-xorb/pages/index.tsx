@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { NextSeo } from 'next-seo';
+import { siteUrl } from '../utils/sitePath';
 import NewsTicker from '../components/NewsTicker';
 import HeroCarousel from '../components/HeroCarousel';
 import CategoryTabs from '../components/CategoryTabs';
@@ -47,6 +49,7 @@ export default function Home({ articles }: { articles: Article[] }) {
 
   return (
     <main className="home-editorial">
+      <NextSeo canonical={siteUrl('/')} />
       <NewsTicker articles={articles} />
 
       <div className="editorial-wrap home-hero-wrap">

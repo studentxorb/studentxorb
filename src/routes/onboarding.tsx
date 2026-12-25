@@ -38,7 +38,7 @@ function Onboarding() {
     const qs = params.toString();
     navigate({ to: "/", search: () => Object.fromEntries(params) as any, replace: true });
     if (typeof window !== "undefined") {
-      window.location.href = qs ? `/?${qs}` : "/";
+      window.location.href = qs ? `${import.meta.env.BASE_URL}?${qs}` : import.meta.env.BASE_URL;
     }
   }
 

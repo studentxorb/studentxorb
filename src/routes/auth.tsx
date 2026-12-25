@@ -61,9 +61,13 @@ function AuthPage() {
   };
 
   const google = async () => {
+    const base = import.meta.env.BASE_URL;
+    const destination = search.redirect.startsWith("/") && !search.redirect.startsWith("//")
+      ? search.redirect.slice(1)
+      : "";
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}${search.redirect || "/"}` },
+      options: { redirectTo: `${window.location.origin}${base}${destination}` },
     });
     if (error) toast.error(error.message);
   };

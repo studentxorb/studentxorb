@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { sitePath } from '../../../utils/sitePath';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowUpRightIcon, MagnifyingGlassIcon, PlusIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
@@ -46,7 +47,7 @@ export default function AdminArticlesPage() {
     setError('');
     const params = new URLSearchParams({ q: query, status, category, page: String(page), pageSize: '10' });
     try {
-      const response = await fetch(`/api/admin/articles/list?${params}`, { cache: 'no-store', signal });
+      const response = await fetch(sitePath(`/api/admin/articles/list?${params}`), { cache: 'no-store', signal });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error || 'Article records could not be loaded.');
       setResult(body as ListResponse);

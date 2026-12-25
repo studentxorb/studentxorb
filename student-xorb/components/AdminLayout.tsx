@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { sitePath } from '../utils/sitePath';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AdminSidebar from './AdminSidebar';
@@ -18,7 +19,7 @@ const AdminSessionContext = createContext<AdminSessionContextValue | null>(null)
 
 async function readAdminSession(): Promise<{ status: SessionStatus; roles: string[]; message: string }> {
   try {
-    const response = await fetch('/api/admin/session', { cache: 'no-store' });
+    const response = await fetch(sitePath('/api/admin/session'), { cache: 'no-store' });
     if (response.status === 401) return { status: 'signed-out', roles: [], message: '' };
     if (response.status === 403) return { status: 'forbidden', roles: [], message: '' };
     if (!response.ok) {
@@ -79,7 +80,7 @@ export default function AdminLayout({ children }: Props) {
   const signOut = useCallback(async () => {
     setMessage('');
     try {
-      const response = await fetch('/api/admin/logout', { method: 'POST' });
+      const response = await fetch(sitePath('/api/admin/logout'), { method: 'POST' });
       if (!response.ok) {
         setMessage('Sign out could not be confirmed. Please try again.');
         return;

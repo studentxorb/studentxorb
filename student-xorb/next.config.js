@@ -1,9 +1,14 @@
-// Simplified Next.js config without next-pwa to avoid Vite loading stray config
+const basePath = process.env.NEXT_PUBLIC_JOURNAL_BASE_PATH ?? '/journal';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  basePath,
+  bundlePagesRouterDependencies: true,
+  transpilePackages: ['next-seo'],
+  trailingSlash: Boolean(basePath),
+  env: { NEXT_PUBLIC_JOURNAL_BASE_PATH: basePath },
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
-  // other Next.js settings can be added here as needed
 };
 module.exports = nextConfig;

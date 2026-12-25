@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { sitePath } from '../../../../utils/sitePath';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -16,7 +17,7 @@ export default function AdminArticlePreviewPage() {
   useEffect(() => {
     if (!id) return;
     let active = true;
-    void fetch(`/api/admin/articles/${encodeURIComponent(id)}/preview`, { cache: 'no-store' }).then(async (response) => {
+    void fetch(sitePath(`/api/admin/articles/${encodeURIComponent(id)}/preview`), { cache: 'no-store' }).then(async (response) => {
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error || 'Private preview is unavailable.');
       if (active) setArticle(body as ArticlePreview);

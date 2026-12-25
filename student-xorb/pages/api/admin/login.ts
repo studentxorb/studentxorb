@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { sitePath } from '../../../utils/sitePath';
 import { getSupabaseClient } from '../../../lib/supabaseClient';
 import { serialize } from 'cookie';
 
@@ -38,7 +39,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    path: '/',
+    path: sitePath('/'),
     maxAge: data.session.expires_in,
   });
 

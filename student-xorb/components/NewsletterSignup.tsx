@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { sitePath } from '../utils/sitePath';
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState('');
@@ -12,7 +13,7 @@ export default function NewsletterSignup() {
     }
 
     try {
-      const response = await fetch('/api/subscribe', {
+      const response = await fetch(sitePath('/api/subscribe'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),

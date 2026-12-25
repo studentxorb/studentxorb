@@ -8,14 +8,11 @@ import DeepCard from '../components/DeepCard';
 import EditorialStoryCard from '../components/EditorialStoryCard';
 import NewsletterSignup from '../components/NewsletterSignup';
 import type { Article } from '../types';
-import fs from 'fs';
-import path from 'path';
+import { readArticles } from '../utils/articleStore';
 import { isPublicArticle } from '../utils/articleVisibility';
 
 export async function getStaticProps() {
-  const filePath = path.join(process.cwd(), 'data', 'articles.json');
-  const jsonData = fs.readFileSync(filePath, 'utf8');
-  const articles: Article[] = JSON.parse(jsonData);
+  const articles = await readArticles();
 
   return { props: { articles: articles.filter(isPublicArticle) }, revalidate: 60 };
 }

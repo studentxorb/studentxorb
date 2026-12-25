@@ -1,11 +1,11 @@
 import Header from '../../components/Header';
+import { sitePath } from '../../utils/sitePath';
 import Image from 'next/image';
 import AuthorCard from '../../components/AuthorCard';
 import ArticleCard from '../../components/ArticleCard';
 import { Article } from '../../types';
 import { GetStaticPaths, GetStaticProps } from 'next';
-import fs from 'fs';
-import path from 'path';
+import { readArticles } from '../../utils/articleStore';
 import { useEffect, useState } from 'react';
 import { isPublicArticle } from '../../utils/articleVisibility';
 import { sanitizeArticleHtml } from '../../utils/articleWorkflow';
@@ -16,18 +16,14 @@ interface Props {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const filePath = path.join(process.cwd(), 'data', 'articles.json');
-  const data = fs.readFileSync(filePath, 'utf8');
-  const articles: Article[] = JSON.parse(data);
+  const articles = await readArticles();
   const paths = articles.filter(isPublicArticle).map((a) => ({ params: { slug: a.id } }));
   return { paths, fallback: 'blocking' };
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const slug = params?.slug as string;
-  const filePath = path.join(process.cwd(), 'data', 'articles.json');
-  const data = fs.readFileSync(filePath, 'utf8');
-  const articles: Article[] = JSON.parse(data);
+  const articles = await readArticles();
   const article = articles.find((a) => (a.id === slug || a.slug === slug) && isPublicArticle(a));
   if (!article) {
     return { notFound: true, revalidate: 60 };
@@ -40,7 +36,7 @@ export default function ArticlePage({ article }: Props) {
 
   useEffect(() => {
     // Load all articles and filter out the current one for related display
-    fetch('/api/articles')
+    fetch(sitePath('/api/articles'))
       .then((res) => res.json())
       .then((data: Article[]) => setRelated(data.filter((a) => a.id !== article.id)));
   }, [article.id]);

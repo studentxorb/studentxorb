@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { sitePath } from '../../../utils/sitePath';
 import { serialize } from 'cookie';
 
 // POST /api/admin/logout
@@ -12,7 +13,7 @@ export default async function handler(_req: NextApiRequest, res: NextApiResponse
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    path: '/',
+    path: sitePath('/'),
     expires: new Date(0),
   });
   res.setHeader('Set-Cookie', cookie);

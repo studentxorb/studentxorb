@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sitePath } from '../utils/sitePath';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useState, type FormEvent } from 'react';
@@ -29,7 +30,7 @@ export default function HeaderPublic() {
   return (
     <>
       <Head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
       </Head>
       <header className="public-header">
       <div className="editorial-wrap masthead">

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { sitePath } from '../utils/sitePath';
 import Link from 'next/link';
 import {
   ArrowPathIcon,
@@ -53,7 +54,7 @@ export default function Admin() {
     setLoadingArticles(true);
     setArticlesError('');
     try {
-      const response = await fetch('/api/admin/articles', { cache: 'no-store' });
+      const response = await fetch(sitePath('/api/admin/articles'), { cache: 'no-store' });
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
         throw new Error(result.error || 'Unable to load article records.');
@@ -77,7 +78,7 @@ export default function Admin() {
     event.preventDefault();
     setLoginMessage('');
     try {
-      const response = await fetch('/api/admin/login', {
+      const response = await fetch(sitePath('/api/admin/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -99,7 +100,7 @@ export default function Admin() {
     setMessage(null);
     setSubmittingArticle(true);
     try {
-      const response = await fetch('/api/articles', {
+      const response = await fetch(sitePath('/api/articles'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, category, author, readTime, imageUrl }),
@@ -124,7 +125,7 @@ export default function Admin() {
   const handleArticleAction = async (article: AdminArticle) => {
     setMessage(null);
     setBusyArticleId(article.id);
-    const endpoint = '/api/articles/duplicate';
+    const endpoint = sitePath('/api/articles/duplicate');
     const method = 'POST';
 
     try {

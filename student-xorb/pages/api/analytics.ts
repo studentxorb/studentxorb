@@ -1,7 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import path from 'path';
-import fs from 'fs';
-import type { Article } from '../../types';
+import { readArticles } from '../../utils/articleStore';
 import { withAdminAuth } from '../../utils/authMiddleware';
 import { ANALYTICS_ROLES } from '../../utils/articlePermissions';
 
@@ -13,12 +11,9 @@ type Analytics = {
   popularCategories: { name: string; views: number }[];
 };
 
-const dataFilePath = path.join(process.cwd(), 'data', 'articles.json');
-
-function handler(_req: NextApiRequest, res: NextApiResponse) {
+async function handler(_req: NextApiRequest, res: NextApiResponse) {
   // For demonstration, compute simple aggregates from articles data.
-  const json = fs.readFileSync(dataFilePath, 'utf8');
-  const articles = JSON.parse(json) as Article[];
+  const articles = await readArticles();
 
   // Placeholder visitor/session numbers – in a real system would come from analytics provider.
   const visitors = 1234;

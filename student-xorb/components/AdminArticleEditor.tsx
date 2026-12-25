@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { sitePath } from '../utils/sitePath';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -37,8 +38,8 @@ export default function AdminArticleEditor({ articleId }: { articleId?: string }
     setMessage(null);
     try {
       const [articleResponse, historyResponse] = await Promise.all([
-        fetch(`/api/admin/articles/${encodeURIComponent(articleId)}`, { cache: 'no-store' }),
-        fetch(`/api/admin/articles/${encodeURIComponent(articleId)}/history`, { cache: 'no-store' }),
+        fetch(sitePath(`/api/admin/articles/${encodeURIComponent(articleId)}`), { cache: 'no-store' }),
+        fetch(sitePath(`/api/admin/articles/${encodeURIComponent(articleId)}/history`), { cache: 'no-store' }),
       ]);
       const data = await articleResponse.json().catch(() => ({}));
       if (!articleResponse.ok) throw new Error(data.error || 'Article could not be loaded.');
@@ -94,7 +95,7 @@ export default function AdminArticleEditor({ articleId }: { articleId?: string }
     }
     setSaving(true);
     try {
-      const response = await fetch(articleId ? `/api/admin/articles/${encodeURIComponent(articleId)}` : '/api/admin/articles', {
+      const response = await fetch(sitePath(articleId ? `/api/admin/articles/${encodeURIComponent(articleId)}` : '/api/admin/articles'), {
         method: articleId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(fields),
@@ -135,7 +136,7 @@ export default function AdminArticleEditor({ articleId }: { articleId?: string }
     setBusyAction(action);
     setMessage(null);
     try {
-      const response = await fetch(`/api/admin/articles/${encodeURIComponent(id)}/action`, {
+      const response = await fetch(sitePath(`/api/admin/articles/${encodeURIComponent(id)}/action`), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action, comment: comment.trim(), scheduledAt: action === 'schedule' ? new Date(scheduleLocal).toISOString() : undefined }),
       });

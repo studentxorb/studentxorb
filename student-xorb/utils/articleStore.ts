@@ -1,6 +1,8 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { randomUUID } from 'crypto';
+import bundledArticles from '../data/articles.json';
+import bundledWorkflow from '../data/article-workflow.json';
 import type { Article } from '../types';
 import { sanitizeArticleHtml, type ArticleRevision, type ArticleWorkflowMetadata, type WorkflowEvent } from './articleWorkflow';
 
@@ -26,10 +28,12 @@ export function assertLocalArticleStorage(): void {
 }
 
 export async function readArticles(): Promise<Article[]> {
+  if (process.env.NODE_ENV === 'production') return bundledArticles as Article[];
   return readJson<Article[]>(articlesPath, []);
 }
 
 export async function readWorkflow(): Promise<Record<string, ArticleWorkflowMetadata>> {
+  if (process.env.NODE_ENV === 'production') return bundledWorkflow as Record<string, ArticleWorkflowMetadata>;
   return readJson<Record<string, ArticleWorkflowMetadata>>(workflowPath, {});
 }
 

@@ -1,4 +1,5 @@
 import { DefaultSeoProps } from 'next-seo';
+import { sitePath } from './utils/sitePath';
 
 const config: DefaultSeoProps = {
   titleTemplate: "%s | Student X'Orb",
@@ -7,7 +8,7 @@ const config: DefaultSeoProps = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://your-domain.com',
+    url: `https://studentxorb.com${sitePath('')}`,
     site_name: "Student X'Orb",
     images: [
       {

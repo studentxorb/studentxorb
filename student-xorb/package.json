@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "deploy:worker": "opennextjs-cloudflare deploy",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -19,6 +22,7 @@
     "react-dom": "18.2.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.21.0",
     "@types/react": "18.3.32",
     "@types/react-dom": "18.3.7",
     "autoprefixer": "10.4.17",
@@ -26,7 +30,8 @@
     "eslint-config-next": "16.4.6",
     "postcss": "8.5.26",
     "tailwindcss": "3.4.1",
-    "typescript": "5.2.2"
+    "typescript": "5.2.2",
+    "wrangler": "4.172.1"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {

@@ -1,19 +1,14 @@
 import type { NextApiResponse } from 'next';
-import path from 'path';
-import fs from 'fs';
 import { AdminApiRequest, withAdminAuth } from '../../utils/authMiddleware';
 import { ARTICLE_AUTHORING_ROLES, ARTICLE_DELETE_ROLES } from '../../utils/articlePermissions';
 import { isPublicArticle } from '../../utils/articleVisibility';
-import { ArticleStoreError, createArticleDraft, toPublicArticle, withArticleMutation } from '../../utils/articleStore';
+import { ArticleStoreError, createArticleDraft, readArticles, toPublicArticle, withArticleMutation } from '../../utils/articleStore';
 import { sanitizeArticleHtml } from '../../utils/articleWorkflow';
 import type { Article } from '../../types';
 
-const dataFilePath = path.join(process.cwd(), 'data', 'articles.json');
-
 async function handler(req: AdminApiRequest, res: NextApiResponse) {
   if (req.method === 'GET') {
-    const json = fs.readFileSync(dataFilePath, 'utf8');
-    const articles: Article[] = JSON.parse(json);
+    const articles = await readArticles();
     res.status(200).json(articles.filter(isPublicArticle).map((article) => ({
       ...toPublicArticle(article),
       content: article.content ? sanitizeArticleHtml(article.content) : article.content,
